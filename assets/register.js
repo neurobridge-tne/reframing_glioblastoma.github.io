@@ -39,7 +39,18 @@ const openedAt = Date.now();
     seatsInline.textContent = "Full: online only";
     fullNote.hidden = false;
   }
+  // ---- Posters: when the poster slots are taken, "Yes" is disabled (no counter shown) ----
+  const posterYes = form.querySelector('input[name="poster"][value="Yes"]');
+  function closePosters() {
+    // no more poster slots: don't ask the question, register without a poster
+    const fs = posterYes.closest("fieldset");
+    fs.querySelectorAll(":scope > legend, :scope > .hint, :scope > .choices, :scope > #poster-err").forEach((el) => { el.hidden = true; });
+    $("abstract-box").hidden = true;
+    form.querySelector('input[name="poster"][value="No"]').checked = true;
+    $("posters-full").hidden = false;
+  }
   function showSeats(info) {
+    if (info && info.postersOpen === false) closePosters();
     if (!info || typeof info.left !== "number") return;
     seatsLeft.textContent = info.left;
     seatsBox.hidden = false;
@@ -202,9 +213,11 @@ const openedAt = Date.now();
       const msgs = {
         limit: "This email has already been used for 2 registrations. To change your details, email the organizing committee (link at the bottom of the page).",
         too_fast: "Please check your details, then press Register again.",
+        posters_full: "The last poster slot has just been taken, so your registration can't include a poster. Press Register again to register without one.",
         full: "The last in-person seat has just been taken. You can still register to follow online: choose Online and press Register again.",
       };
       if (err.code === "full") { closeInPerson(); loadSeats(); }
+      if (err.code === "posters_full") { closePosters(); }
       status.textContent = msgs[err.code] || "Your registration didn't go through. Check your connection and try again. If it keeps failing, email the organizing committee (link at the bottom of the page).";
       if (err.code === "limit") setError("email", "Already used for 2 registrations.");
       status.classList.add("is-error");
