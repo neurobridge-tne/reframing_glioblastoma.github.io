@@ -597,3 +597,4 @@ footer { padding: 28px 0; }
 
 /* ---------- Green theme: footer ---------- */
 footer { background: #0A1611; }
+.choices[hidden], legend[hidden], .hint[hidden] { display: none; }
