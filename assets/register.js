@@ -83,6 +83,7 @@ const openedAt = Date.now();
   form.querySelectorAll('input[name="attendance"]').forEach((r) =>
     r.addEventListener("change", () => {
       inPerson.hidden = form.attendance.value !== "In person";
+      $("online-note").hidden = form.attendance.value !== "Online";
     })
   );
 
@@ -170,6 +171,7 @@ const openedAt = Date.now();
       affiliation: form.affiliation.value.trim(),
       attendance: form.attendance.value,
       dietary: form.attendance.value === "In person" ? dietaryValue() : "",
+      certificate: form.attendance.value === "In person" ? (form.certificate.checked ? "Yes" : "No") : "",
       poster: form.attendance.value === "In person" ? form.poster.value : "No",
       abstract: form.attendance.value === "In person" && form.poster.value === "Yes" ? abstract.value.trim() : "",
       posterTitle: form.attendance.value === "In person" && form.poster.value === "Yes" ? form.posterTitle.value.trim() : "",
