@@ -598,3 +598,8 @@ footer { padding: 28px 0; }
 /* ---------- Green theme: footer ---------- */
 footer { background: #0A1611; }
 .choices[hidden], legend[hidden], .hint[hidden] { display: none; }
+
+/* certificate of attendance */
+.check--wide { grid-column: 1 / -1; }
+.info-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--white); border: 1px solid var(--rule); font-size: 15px; }
+.info-note[hidden] { display: none; }
