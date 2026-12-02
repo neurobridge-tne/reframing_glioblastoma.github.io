@@ -7,7 +7,7 @@
   <meta name="description" content="Register for the workshop Reframing Glioblastoma. Free, in person or online, with optional poster abstract.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261119a">
+  <link rel="stylesheet" href="../assets/style.css?v=20261202a">
 </head>
 <body>
 
@@ -90,9 +90,10 @@
           </div>
           <p class="error" id="attendance-err"></p>
           <p class="full-note" id="full-note" hidden>All in-person seats have been taken. You can still register to follow the workshop online.</p>
+          <p class="info-note" id="online-note" hidden>Please note: attending online does not guarantee a certificate of attendance.</p>
         </fieldset>
 
-        <!-- Shown only to in-person participants: lunch and posters -->
+        <!-- Shown only to in-person participants: lunch, certificate and posters -->
         <div id="in-person" hidden>
           <fieldset>
             <legend>Lunch</legend>
@@ -112,6 +113,12 @@
               <p class="error" id="dietaryOther-err"></p>
             </div>
             <p class="error" id="dietary-err"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Certificate of attendance</legend>
+            <label class="check check--wide"><input type="checkbox" name="certificate" id="certificate" value="Yes"><span>I would like to receive a certificate of attendance after the workshop</span></label>
+            <p class="hint" style="margin:10px 0 0">Certificates are issued only to people who actually attend the workshop in person. Registering is not enough.</p>
           </fieldset>
 
           <fieldset>
@@ -193,6 +200,6 @@
 </footer>
 
 <script src="../assets/site.js?v=20261119a"></script>
-<script src="../assets/register.js?v=20261130b"></script>
+<script src="../assets/register.js?v=20261202a"></script>
 </body>
 </html>
