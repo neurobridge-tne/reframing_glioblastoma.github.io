@@ -44,7 +44,7 @@ const openedAt = Date.now();
   function closePosters() {
     // no more poster slots: don't ask the question, register without a poster
     const fs = posterYes.closest("fieldset");
-    fs.querySelectorAll(":scope > legend, :scope > .hint, :scope > .choices, :scope > #poster-err").forEach((el) => { el.hidden = true; });
+    fs.querySelectorAll(":scope > legend, :scope > .hint, :scope > .choices, :scope > #poster-err, :scope > #poster-digital").forEach((el) => { el.hidden = true; });
     $("abstract-box").hidden = true;
     form.querySelector('input[name="poster"][value="No"]').checked = true;
     $("posters-full").hidden = false;
